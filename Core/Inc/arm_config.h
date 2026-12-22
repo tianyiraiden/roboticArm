@@ -2,11 +2,11 @@
 #define ARM_CONFIG_H
 #include <stdint.h>
 
-#define ARM_D_MM              0.0f    /* TODO 肩关节轴线相对底座旋转轴的水平偏移 */
-#define ARM_H0_MM           120.0f    /* TODO 肩关节轴线离台面的高度 */
-#define ARM_L1_MM           120.0f    /* TODO 肩关节 -> 肘关节 */
-#define ARM_L2_MM           120.0f    /* TODO 肘关节 -> 腕关节 */
-#define ARM_L3_MM            80.0f    /* TODO 腕关节 -> 夹爪中心(TCP) */
+#define ARM_D_MM              2.78f    /* TODO 肩关节轴线相对底座旋转轴的水平偏移 */
+#define ARM_H0_MM           151.58f    /* TODO 肩关节轴线离台面的高度 */
+#define ARM_L1_MM           170.0f    /* TODO 肩关节 -> 肘关节 */
+#define ARM_L2_MM           115.0f    /* TODO 肘关节 -> 腕关节 */
+#define ARM_L3_MM            175.0f    /* TODO 腕关节 -> 夹爪中心(TCP) */
 
 
 
@@ -45,7 +45,7 @@ typedef struct {
 extern const arm_joint_cfg_t g_arm_joint_cfg[4];
 /* ---------------- 5. 工作台 / 抓取高度 ---------------- */
 #define TABLE_Z_MM            0.0f    /* TODO 台面在基座坐标中的 Z（一般 0 或负数） */
-#define GRASP_Z_MM           20.0f    /* TODO 侧夹：物块中心高度（TCP 落在中心） */
+#define GRASP_Z_MM           55.0f    /* TODO 侧夹：物块中心高度（TCP 落在中心） */
 #define APPROACH_BACK_MM     40.0f    /* TODO 侧夹前沿半径方向退后多少，再推进去 */
 /* ---------------- 6. 相机（眼在手外）参数 ----------------
  * 单应矩阵 H：像素 (u,v) -> 基座平面 (X,Y)，单位 mm
@@ -56,14 +56,14 @@ extern const arm_joint_cfg_t g_arm_joint_cfg[4];
  * 或者在运行时调用 hand_eye_solve() 算出 H 再覆盖。
  * 标定步骤见 README 第 5 节。
  */
-#define VISION_H00    1.0f
-#define VISION_H01    0.0f
-#define VISION_H02    0.0f
-#define VISION_H10    0.0f
-#define VISION_H11    1.0f
-#define VISION_H12    0.0f
-#define VISION_H20    0.0f
-#define VISION_H21    0.0f
+#define VISION_H00    2.160767f
+#define VISION_H01    1.760794f
+#define VISION_H02    -2022.961354f
+#define VISION_H10    -0.322874f
+#define VISION_H11    -0.406625f
+#define VISION_H12    963.708267f
+#define VISION_H20    -0.000751184f
+#define VISION_H21    0.006567959f
 /* K230 图像分辨率（像素），用于过滤明显越界的坐标 */
 #define VISION_IMG_W  1280
 #define VISION_IMG_H  720
